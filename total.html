@@ -1,0 +1,42 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>総額計算｜AI子乗せ自転車相談室</title><meta name="description" content="シート＋レインカバー＋ヘルメットの合計を先に出します。全部買う必要はありません、も判定します。">
+<link rel="canonical" href="https://konose.reiclam.com/total.html"><meta property="og:title" content="総額計算｜AI子乗せ自転車相談室"><meta property="og:description" content="シート＋レインカバー＋ヘルメットの合計を先に出します。全部買う必要はありません、も判定します。"><meta property="og:type" content="website"><meta property="og:url" content="https://konose.reiclam.com/total.html">
+<link rel="stylesheet" href="assets/style.css">
+<!-- GA4_ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI子乗せ自転車相談室","url":"https://konose.reiclam.com/","publisher":{"@type":"Organization","name":"レイクラム合同会社"}}</script></head><body><header><a class="logo" href="index.html">AI子乗せ<span>自転車相談室</span></a><nav><a href="check.html">適合判定</a><a href="total.html">総額計算</a><a href="card.html">確認カード</a><a href="model.html">型番の探し方</a></nav></header>
+<main><h1 style="font-size:clamp(30px,6vw,46px)">総額計算</h1>
+<p class="sub">本体だけ見て買うと、あとからカバーとヘルメットで予算が膨らみます。先に全部出します。</p>
+<label>後ろ用チャイルドシート</label><select id="t_rear"><option value="0">買わない・既にある</option><option value="12999">OGK RBC-015DX2｜12,999円</option><option value="13999">OGK RBC-011DX5｜13,999円〜</option><option value="8999">OGK RBC-019S ポポラ｜8,999円</option></select>
+<label>前用チャイルドシート</label><select id="t_front"><option value="0">買わない・既にある</option><option value="13999">OGK FBC-011DX5｜13,999円〜</option><option value="5999">OGK FBC-003S3｜5,999円</option></select>
+<label>後ろ用レインカバー</label><select id="t_rc"><option value="0">買わない・後で考える</option><option value="9680">maruto horo! Ver.6｜9,680円〜</option><option value="6999">大久保製作所 D-5RBBDX3｜6,999円</option><option value="13999">OGK RCR-011｜13,999円</option></select>
+<label>前用レインカバー</label><select id="t_fc"><option value="0">買わない・後で考える</option><option value="7000">前用レインカバー（代表価格・目安）｜7,000円</option></select>
+<label>子ども用ヘルメット</label><select id="t_hm"><option value="0">買わない・既にある</option><option value="3299">キアーロ T-HB6-3｜3,299円〜</option><option value="4200">子ども用ヘルメット（代表価格・目安）｜4,200円</option></select>
+<label>あわせ買い（必要なものだけ）</label>
+<label class="chk"><input type="checkbox" id="t_kago" value="1899"> 前かごカバー｜1,899円</label>
+<label class="chk"><input type="checkbox" id="t_hc" value="2999"> ハンドルカバー HC-AM01｜2,999円</label>
+<label class="chk"><input type="checkbox" id="t_bc" value="2400"> 自転車カバー（代表価格・目安）｜2,400円</label>
+<h3>「全部買う必要はありません」の確認</h3>
+<label class="chk"><input type="checkbox" id="q_helmet"> ヘルメットは既に持っている／お下がりがある</label>
+<label class="chk"><input type="checkbox" id="q_rain"> 雨の日は送迎しない・雨の日は別の手段がある</label>
+<label class="chk"><input type="checkbox" id="q_soon"> 使い始めるのは来月以降でよい</label>
+<button class="go" onclick="calc()">総額を見る</button><div id="tresult"></div>
+<p class="small">価格出典：楽天市場「自転車グッズのキアーロ」調査（2026-11-28）。「〜」付きと目安は変動します。取り付け工賃はお店ごとに違うため含めていません。販売店で確認してください。</p>
+</main><footer>運営：レイクラム合同会社（info@reiclam.com）｜ <a href="about.html">このサイトについて・PR表示</a> ｜ <a href="privacy.html">個人情報について</a> ｜ <a href="help.html">詰まったとき・説明と違ったとき</a><br>本サイトの調査対象は、楽天市場「自転車グッズのキアーロ」の取扱商品が中心です。購入リンクはアフィリエイト広告（PR）です。適合の最終確認は、メーカー公式情報と自転車販売店でお願いします。価格・適合情報の確認日：2026-11-28。</footer></body></html>
+<script>
+function yen(n){return n.toLocaleString('ja-JP')+'円'}
+function calc(){
+let ids=['t_rear','t_front','t_rc','t_fc','t_hm'];let sum=0,rows='';
+ids.forEach(id=>{let s=document.getElementById(id);let v=+s.value;if(v>0){sum+=v;rows+=s.options[s.selectedIndex].textContent+'<br>'}});
+['t_kago','t_hc','t_bc'].forEach(id=>{let c=document.getElementById(id);if(c.checked){sum+=+c.value;rows+=c.parentNode.textContent.trim()+'<br>'}});
+let msgs=[];
+if(document.getElementById('q_helmet').checked&&+document.getElementById('t_hm').value>0)msgs.push('ヘルメットは既にあるとのこと——上の選択を「買わない」にすると、その分下がります。サイズと頭囲が合うかだけ確認してください。');
+if(document.getElementById('q_rain').checked&&( +document.getElementById('t_rc').value>0||+document.getElementById('t_fc').value>0))msgs.push('雨の日に乗らないなら、レインカバーは急ぎません。まずシートとヘルメットだけ揃え、カバーは必要になってから適合を確認して買う順番で大丈夫です。');
+if(document.getElementById('q_soon').checked)msgs.push('使い始めが来月以降なら、焦って一式買う必要はありません。まず適合判定だけ済ませておくと、セール時期に迷わず買えます。');
+if(!msgs.length)msgs.push('いま必要なものだけに絞れています。あとは適合判定で「付くか」を確認してから買ってください。');
+let per=sum?Math.round(sum/3):0;
+document.getElementById('tresult').innerHTML='<div class="result"><div class="small">処分費・工賃を除く総額（目安）</div><div class="vt">'+yen(sum)+'</div><p>'+(rows||'まだ何も選ばれていません。')+'</p><p>3年使うと仮定すると、<strong>1年あたり約'+yen(per)+'</strong>です（カバー類は1〜3年で買い替える声が多い消耗品です）。</p><h3>全部買う必要はありません</h3><p>'+msgs.join('<br>')+'</p><p><a href="check.html"><strong>→ 買う前に適合判定へ</strong></a></p></div>';
+if(window.gtag){gtag('event','total_completed',{site:'konose',total:sum});gtag('event','helped_action',{site:'konose',action_type:'total_completed'})}
+document.getElementById('tresult').scrollIntoView({behavior:'smooth'});
+}
+</script>

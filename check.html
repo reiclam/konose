@@ -1,0 +1,74 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>適合判定｜AI子乗せ自転車相談室</title><meta name="description" content="商品と自転車を選ぶだけ。適合確認済み／条件付き／取り付け不可／確認できませんの4つで判定します。推測で適合とは言いません。">
+<link rel="canonical" href="https://konose.reiclam.com/check.html"><meta property="og:title" content="適合判定｜AI子乗せ自転車相談室"><meta property="og:description" content="商品と自転車を選ぶだけ。適合確認済み／条件付き／取り付け不可／確認できませんの4つで判定します。推測で適合とは言いません。"><meta property="og:type" content="website"><meta property="og:url" content="https://konose.reiclam.com/check.html">
+<link rel="stylesheet" href="assets/style.css">
+<!-- GA4_ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI子乗せ自転車相談室","url":"https://konose.reiclam.com/","publisher":{"@type":"Organization","name":"レイクラム合同会社"}}</script></head><body><header><a class="logo" href="index.html">AI子乗せ<span>自転車相談室</span></a><nav><a href="check.html">適合判定</a><a href="total.html">総額計算</a><a href="card.html">確認カード</a><a href="model.html">型番の探し方</a></nav></header>
+<main><h1 style="font-size:clamp(30px,6vw,46px)">適合判定</h1>
+<p class="sub">タップで選ぶだけです。分からない項目は「分からない」のままで大丈夫です——その場合は、正直に「確認できません」と出ます。</p>
+<div class="warn"><strong>取り付けは販売店へ。</strong> OGK技研は公式に、チャイルドシートの取り付けは自転車販売店へ依頼するよう案内しています。この判定は購入判断のためのもので、ご自身での取り付けをおすすめするものではありません。</div>
+<label>1. 用品の種類</label><select id="cat"></select>
+<label>2. 商品（主要22商品）</label><select id="prod"></select><p id="pnote" class="small"></p>
+<label>3. 自転車のメーカー</label><select id="maker"><option value="">選んでください</option><option>パナソニック</option><option>ヤマハ</option><option>ブリヂストン</option><option>丸石</option><option value="other">その他・分からない</option></select>
+<label>4. 車種・年式</label><select id="model"><option value="">先にメーカーを選んでください</option></select>
+<label>5. スタンドの形</label><select id="stand"><option value="unknown">分からない</option><option value="both">両立スタンド（左右2本で立つ）</option><option value="single">1本スタンド</option></select>
+<label>6. キャリヤ（荷台）の幅 ※後ろ用シートの場合</label><select id="carrier"><option value="unknown">分からない・測っていない</option><option value="in">120〜175mm の範囲内</option><option value="out">120〜175mm の範囲外</option><option value="na">キャリヤなし／関係ない用品</option></select>
+<label>7. ドレスガード（後輪のスカートガード）</label><select id="dress"><option value="unknown">分からない</option><option value="yes">付いている</option><option value="no">付いていない</option><option value="na">関係ない用品</option></select>
+<label>8. 乗るお子さんの条件</label><select id="child"><option value="unknown">まだ決まっていない・分からない</option><option value="rear_ok">後ろ用：1歳〜就学前・120cm以下・24kg以下</option><option value="front_ok">前用：1歳〜4歳未満・15kg以下</option><option value="under1">1歳未満</option><option value="over">年齢・身長・体重のどれかが上限を超える</option><option value="na">子どもが乗らない用品（カバー類など）</option></select>
+<button class="go" onclick="judge()">判定する</button>
+<div id="result"></div>
+<p class="small">型番・年式の調べ方は <a href="model.html">型番の探し方</a> へ。判定の根拠の優先順位は「メーカー公式情報 ＞ 取扱説明書 ＞ メーカーへの個別確認 ＞ 販売店情報」です。レビューは困りごとの発見にだけ使い、適合・安全の根拠にはしません。</p>
+</main><footer>運営：レイクラム合同会社（info@reiclam.com）｜ <a href="about.html">このサイトについて・PR表示</a> ｜ <a href="privacy.html">個人情報について</a> ｜ <a href="help.html">詰まったとき・説明と違ったとき</a><br>本サイトの調査対象は、楽天市場「自転車グッズのキアーロ」の取扱商品が中心です。購入リンクはアフィリエイト広告（PR）です。適合の最終確認は、メーカー公式情報と自転車販売店でお願いします。価格・適合情報の確認日：2026-11-28。</footer></body></html>
+<script>
+const PRODUCTS=[{"id": "rbc015", "cat": "後ろ用チャイルドシート", "name": "OGK RBC-015DX2（後ろ用）", "maker": "OGK技研", "price": 12999, "note": "後ろ用。キャリヤ幅120〜175mm・両立スタンド・ドレスガード必須。使用者は1歳〜就学前・120cm以下・最大24kg。"}, {"id": "rbc011", "cat": "後ろ用チャイルドシート", "name": "OGK RBC-011DX5（後ろ用）", "maker": "OGK技研", "price": 13999, "note": "後ろ用。価格は13,999円〜。使用者は1歳〜就学前・120cm以下・最大24kg（RBC系の条件）。車種別の公式確認が取れていないため判定は条件付きまで。"}, {"id": "rbc019", "cat": "後ろ用チャイルドシート", "name": "OGK RBC-019S ポポラ（後ろ用）", "maker": "OGK技研", "price": 8999, "note": "後ろ用。使用者は1歳〜就学前・120cm以下・最大24kg（RBC系の条件）。レインカバー D-5RBBDX3 との組み合わせは不可。"}, {"id": "fbc011", "cat": "前用チャイルドシート", "name": "OGK FBC-011DX5（前用）", "maker": "OGK技研", "price": 13999, "note": "前用。価格は13,999円〜。1本スタンド車は不可。ビッケ／現行ギュット・クルーム／アニーズは不可。使用者は1歳〜4歳未満・15kg以下。"}, {"id": "fbc003", "cat": "前用チャイルドシート", "name": "OGK FBC-003S3（前用）", "maker": "OGK技研", "price": 5999, "note": "前用。使用者は1歳〜4歳未満・15kg以下（FBC系の条件）。車種別の公式確認が取れていないため判定は条件付きまで。"}, {"id": "horo6", "cat": "後ろ用レインカバー", "name": "maruto horo! Ver.6（後ろ用レインカバー）", "maker": "大久保製作所（maruto）", "price": 9680, "note": "価格は9,680円〜。適合は車種・シートごとに◎○△（△は条件付き）。付けるシートが決まっていないと判定できません。"}, {"id": "d5rbb", "cat": "後ろ用レインカバー", "name": "大久保製作所 D-5RBBDX3（後ろ用レインカバー）", "maker": "大久保製作所", "price": 6999, "note": "ポポラ（RBC-019S）との組み合わせは不可（×）。芯材を入れる作業で苦戦する声が多い商品です。"}, {"id": "rcr011", "cat": "後ろ用レインカバー", "name": "OGK RCR-011（後ろ用レインカバー）", "maker": "OGK技研", "price": 13999, "note": "後ろ用レインカバー。車種・シート別の公式適合表の確認が取れていないため、判定は条件付きまで。"}, {"id": "frontcoverA", "cat": "前用レインカバー", "name": "前用レインカバー A（キアーロ取扱・代表商品）", "maker": "各メーカー", "price": 7000, "note": "前用レインカバーの代表価格（中心 約7,000円・目安）。個別商品の公式適合データがないため、車体適合は確認できません。"}, {"id": "frontcoverB", "cat": "前用レインカバー", "name": "前用レインカバー B（キアーロ取扱・代表商品）", "maker": "各メーカー", "price": 7000, "note": "前用レインカバーの代表価格（中心 約7,000円・目安、取扱価格帯3,000〜11,499円）。個別商品の公式適合データがないため、車体適合は確認できません。"}, {"id": "thb63", "cat": "子ども用ヘルメット", "name": "キアーロ T-HB6-3（子ども用ヘルメット）", "maker": "キアーロ", "price": 3299, "note": "価格は3,299円〜。重さ約208〜220gと軽い。車体適合ではなく、お子さんの頭囲で選ぶ商品です。"}, {"id": "helmet2", "cat": "子ども用ヘルメット", "name": "子ども用ヘルメット（キアーロ取扱・代表商品）", "maker": "各メーカー", "price": 4200, "note": "子ども用ヘルメットの中心価格 約4,200円（目安）。頭囲の実測がサイズ選びの根拠です。"}, {"id": "maekago_cover", "cat": "前かごカバー", "name": "キアーロ 前かごカバー", "maker": "キアーロ", "price": 1899, "note": "被せるだけの巾着型。サイズ間違いの声があるため、カゴの大きさの実測が先です。"}, {"id": "eva", "cat": "自転車カバー", "name": "自転車カバー EVA", "maker": "キアーロ取扱", "price": 1799, "note": "車体カバー。縫製品のため完全防水ではありません。サイズを測らずに買って合わなかった声があります。"}, {"id": "dx5800", "cat": "自転車カバー", "name": "自転車カバー DX-5800", "maker": "キアーロ取扱", "price": 2899, "note": "車体カバー。縫製品のため完全防水ではありません。車体の胴回りの実測が先です。"}, {"id": "sasube", "cat": "さすべえ", "name": "さすべえ（傘ホルダー）", "maker": "各メーカー", "price": 3900, "note": "中心価格 約3,900円（目安）。ハンドル・パイプ径の適合と、地域のルールの確認が先です。法令の断定はしません。"}, {"id": "hc_am01", "cat": "ハンドルカバー", "name": "ハンドルカバー HC-AM01", "maker": "各メーカー", "price": 2999, "note": "電動アシスト車のハンドル形状との相性は、実車での確認が必要です。"}, {"id": "maekago", "cat": "前カゴ", "name": "前カゴ本体（キアーロ取扱・代表商品）", "maker": "各メーカー", "price": 4500, "note": "中心価格 約4,500円（目安）。ステー・フォーク形状の確認が先です。"}, {"id": "ushirokago", "cat": "後ろカゴ", "name": "後ろカゴ本体（キアーロ取扱・代表商品）", "maker": "各メーカー", "price": 4700, "note": "中心価格 約4,700円（目安）。キャリヤの有無と幅の確認が先です。"}, {"id": "saddle", "cat": "サドル", "name": "サドル（キアーロ取扱・代表商品）", "maker": "各メーカー", "price": 2600, "note": "中心価格 約2,600円（目安）。シートポスト径の確認が先です。"}, {"id": "coverC", "cat": "後ろ用レインカバー", "name": "後ろ用レインカバー（キアーロ取扱・代表商品）", "maker": "各メーカー", "price": 13000, "note": "後ろ用レインカバーの中心価格 約13,000円（目安）。付けるシートとの組み合わせ確認が取れていないため、判定は条件付きまで。"}, {"id": "sheetcover", "cat": "チャイルドシート用カバー", "name": "チャイルドシート用 日よけ・防寒カバー（代表商品）", "maker": "各メーカー", "price": 3000, "note": "価格は目安。シートの型番との組み合わせ確認が先です。公式確認が取れていないため判定は条件付きまで。"}];
+const MODELS={"パナソニック":[["gcr","ギュット・クルーム／アニーズ（現行）"],["vivi2025","ビビ 2025年式"],["vivi","ビビ（2025年式以外・年式不明を含む）"],["timo","ティモ"],["other","その他・分からない"]],"ヤマハ":[["kiss1921","PAS Kiss mini un SP 2019〜2021年式"],["kiss2022","PAS Kiss mini un SP 2022年式"],["kissunk","PAS Kiss mini un SP（年式不明）"],["babby","PAS Babby un"],["with","PAS WITH"],["other","その他・分からない"]],"ブリヂストン":[["bikke","ビッケ"],["hydee","HYDEE"],["other","その他・分からない"]],"丸石":[["furakkazu","ふらっか～ず"],["other","その他・分からない"]]};
+const catSel=document.getElementById('cat'),prodSel=document.getElementById('prod');
+[...new Set(PRODUCTS.map(p=>p.cat))].forEach(c=>{let o=document.createElement('option');o.textContent=c;catSel.appendChild(o)});
+function fillProd(){prodSel.innerHTML='';PRODUCTS.filter(p=>p.cat===catSel.value).forEach(p=>{let o=document.createElement('option');o.value=p.id;o.textContent=p.name+'｜'+p.price.toLocaleString()+'円'+(p.price>=0?'':'');prodSel.appendChild(o)});note()}
+function note(){let p=PRODUCTS.find(x=>x.id===prodSel.value);document.getElementById('pnote').textContent=p?p.note+'（価格出典：キアーロ調査 2026-11-28）':''}
+catSel.onchange=fillProd;prodSel.onchange=note;fillProd();
+document.getElementById('maker').onchange=function(){let m=document.getElementById('model');m.innerHTML='';(MODELS[this.value]||[["other","その他・分からない"]]).forEach(v=>{let o=document.createElement('option');o.value=v[0];o.textContent=v[1];m.appendChild(o)})};
+function judge(){
+let p=PRODUCTS.find(x=>x.id===prodSel.value),model=document.getElementById('model').value,stand=document.getElementById('stand').value,carrier=document.getElementById('carrier').value,dress=document.getElementById('dress').value,child=document.getElementById('child').value;
+let vt,why,stages,basis="出典：楽天市場「自転車グッズのキアーロ」商品ページ・適合表および販売店情報の調査（2026-11-28確認）。メーカー公式情報での再確認が済んでいない組み合わせは、適合確認済みにしていません。";
+let sBody='—',sUser='—',sFit='販売店での取り付けが前提',sStart='条件を満たしてから';
+const rear=p.cat.includes('後ろ用チャイルド'),front=p.cat.includes('前用チャイルド');
+if(child==='under1'){sUser='× 1歳未満は対象外'}
+else if(child==='over'){sUser='× 上限を超えるため使用できません'}
+else if((rear&&child==='rear_ok')||(front&&child==='front_ok')){sUser='○ 条件の範囲内'}
+else if(child==='na'){sUser='対象外（子どもが乗らない用品）'}
+else if(child==='unknown'){sUser='未確認'}
+else {sUser='要確認（前用と後ろ用で条件が違います）'}
+if(p.id==='rbc015'){
+if(stand==='single'||carrier==='out'||dress==='no'){vt='取り付け不可';why='RBC-015DX2 は、キャリヤ幅120〜175mm・両立スタンド・ドレスガード装着車のみ取り付けできます。選んだ条件のどれかが、この条件と合いません。';sBody='× 車体の必須条件と不一致'}
+else if(model==='kiss2022'){vt='取り付け不可';why='PAS Kiss mini un SP は2019〜2021年式のみ適合で、2022年式は不可とされています。';sBody='× 年式が適合範囲外'}
+else if(model==='vivi2025'){vt='条件付き適合・追加確認が必要';why='ビビ2025年式は、キャリアの組み替えが必要とされています。組み替えができるか、販売店で確認してから買ってください。';sBody='△ キャリア組み替えが必要'}
+else if(stand==='both'&&carrier==='in'&&dress==='yes'&&(child==='rear_ok')){vt='適合確認済み';why='キャリヤ幅・両立スタンド・ドレスガード・使用者の条件がすべて、公表されている条件と一致しました。ただし取り付けは販売店へ依頼し、最終確認は実車で行ってください。';sBody='○ 必須条件すべて一致'}
+else if(stand==='unknown'||carrier==='unknown'||dress==='unknown'||!model){vt='確認できません';why='キャリヤ幅・スタンド・ドレスガードのどれかが未確認です。測り方・見分け方は「型番の探し方」にあります。分からないまま買うのが、いちばん多い失敗です。';sBody='未確認の項目あり'}
+else {vt='条件付き適合・追加確認が必要';why='大きな不一致はありませんが、使用者の条件など追加の確認が残っています。下の4段階をご覧ください。';sBody='△ 大きな不一致なし'}
+} else if(p.id==='fbc011'){
+if(stand==='single'){vt='取り付け不可';why='FBC-011DX5 は、1本スタンドの自転車には取り付けできません。';sBody='× 1本スタンド車は不可'}
+else if(model==='bikke'||model==='gcr'){vt='取り付け不可';why='ビッケシリーズ、現行のギュット・クルーム／アニーズには取り付け不可と、販売店が明記しています。';sBody='× 対象車種として不可が明記'}
+else if(stand==='unknown'||!model||child==='unknown'){vt='確認できません';why='スタンドの形か車種か、使用者の条件が未確認です。前用は窮屈さの声も多いため、実車での確認をおすすめします。';sBody='未確認の項目あり'}
+else {vt='条件付き適合・追加確認が必要';why='公表された「不可」の条件には当たりませんでした。ただし車種ごとの公式適合までは確認できていないため、購入前に販売店かメーカーで最終確認をしてください。';sBody='△ 不可条件には非該当（公式確認は未了）'}
+} else if(p.id==='d5rbb'){
+vt='条件付き適合・追加確認が必要';why='D-5RBBDX3 は、付けるシートとの組み合わせで適合が分かれます。ポポラ（RBC-019S）との組み合わせは不可（×）です。今のシートがポポラの場合は買わないでください。それ以外のシートでも、公式適合表での確認が必要です。';sBody='△ シートとの組み合わせ次第（ポポラは×）';
+} else if(p.id==='horo6'){
+vt='条件付き適合・追加確認が必要';why='horo! Ver.6 の適合は、車種とシートの組み合わせごとに ◎○△ と分かれ、△は条件付きです。お使いのシート名を確認し、公式適合表でその組み合わせを見てから買ってください。';sBody='△ 組み合わせごとに ◎○△';
+} else if(rear||front){
+if(child==='under1'||child==='over'){vt='取り付け不可';why='使用者の条件（年齢・身長・体重）が対象範囲と合いません。車体に付いても、使ってはいけません。';sBody='—'}
+else {vt='確認できません';why='この商品は、車種・年式ごとのメーカー公式適合を確認できていません。推測で「付きます」とは言いません。販売店で実車確認をしてから買ってください。';sBody='公式適合データなし'}
+} else {
+vt='確認できません';why='この用品は車種ごとの公式適合データがなく、サイズや形状の実測で選ぶ商品です。「型番の探し方」にある測り方で実測し、合わない場合は買わないでください。法令が関係する用品（さすべえ等）は、地域のルールの確認も必要です。';sBody='実測で選ぶ用品（公式の車種別適合なし）';
+}
+if((child==='under1'||child==='over')&&(rear||front)&&vt!=='取り付け不可'){vt='取り付け不可';why+=' また、使用者の条件が対象範囲外のため、このシートは使えません。'}
+stages=[['車体適合',sBody],['使用者適合',sUser],['取り付け条件',sFit+'（OGK公式は販売店への依頼を案内）'],['使用開始条件',sStart]];
+let st=stages.map(s=>'<tr><th style="width:34%">'+s[0]+'</th><td>'+s[1]+'</td></tr>').join('');
+let cardData={product:p.name,price:p.price,verdict:vt,why:why};
+try{localStorage.setItem('konose_check',JSON.stringify(cardData))}catch(e){}
+document.getElementById('result').innerHTML='<div class="result"><div class="small">判定結果</div><div class="vt">'+vt+'</div><p>'+why+'</p><table>'+st+'</table><p class="small"><strong>根拠と確認日：</strong>'+basis+'</p><h3>次にやること</h3><p>買う前に、販売店へ電話でこの3つを伝えてください。①自転車のメーカー・車種・年式 ②付けたい商品名 ③「取り付けまでお願いできますか」。工賃はお店によって違うため、電話で確認してください。</p><p><a href="card.html"><strong>→ この結果を「取り付ける人に送る」確認カードにする</strong></a></p></div>';
+if(window.gtag){gtag('event','check_completed',{site:'konose',product:p.id,verdict:vt});gtag('event','helped_action',{site:'konose',action_type:'check_completed'})}
+document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+</script>
