@@ -63,7 +63,25 @@ footer{border-top:1px solid var(--line-blue);color:var(--muted);font-size:13px;p
 details{border:1px solid var(--line-blue);padding:14px 18px;margin:16px 0;background:#fff}summary{font-weight:800;cursor:pointer}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--blue);color:#fff;padding:10px 16px;font-weight:800;text-align:center;z-index:50;border-top:3px solid #fff;box-shadow:0 -6px 18px rgba(0,0,0,.35)}.sticky a{color:#fff}
 a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7fb0e8;outline-offset:2px}
+/* 実物写真（2026-12-24 KONOSE-VISUAL-1） */
+.hero-photo{max-width:920px;margin:0 auto;padding:6px 20px 30px;display:flex;gap:22px;align-items:flex-start}
+.hero-photo img{width:300px;max-width:44vw;height:auto;display:block;border:1px solid var(--line-blue);background:#fff}
+.hero-photo figcaption{font-size:14.5px;color:#33424f;line-height:1.85;padding-top:4px}
+.hero-photo figcaption strong{font-size:16px;color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;margin:18px 0}
+.pcard{border:1px solid var(--line-blue);background:#fff;padding:12px}
+.pcard img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:1px solid var(--line);background:#fff}
+.pcard b{display:block;margin:10px 0 2px;font-size:15px;line-height:1.55}
+.pcard .pr{font-weight:900;color:var(--blue);font-size:16px}
+.pcard a{display:inline-block;margin-top:6px;font-size:14px;font-weight:700}
+.price-img{width:230px;max-width:62vw;height:auto;display:block;border:1px solid var(--line);margin:0 0 14px;background:#fff}
+.pfig{margin:14px 0;border:1px solid var(--line-blue);background:#fff;padding:12px;display:none}
+.pfig img{width:220px;max-width:62vw;height:auto;display:block}
+.pfig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.rimg{width:200px;max-width:62vw;height:auto;display:block;border:1px solid var(--line);margin:0 0 14px;background:#fff}
 @media(max-width:700px){
+  .hero-photo{flex-direction:column;gap:12px}
+  .hero-photo img{width:230px}
   .hero{padding:34px 16px 30px}
   .cta,.cta2{display:block;text-align:center}
   .promise{padding:20px 16px 2px}
